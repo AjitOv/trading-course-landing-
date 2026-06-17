@@ -1,134 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Share Market Course</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #121212;
-            color: #ffffff;
-            text-align: center;
-        }
-        header {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            padding: 40px 20px;
-            color: white;
-            font-size: 1.5em;
-        }
-        .cta-button {
-            background: #ff9800;
-            color: white;
-            padding: 15px 25px;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .cta-button:hover {
-            background: #e68900;
-        }
-        section {
-            padding: 40px 20px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .grid div {
-            background: #1e1e1e;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
-        }
-        table {
-            width: 80%;
-            margin: 20px auto;
-            border-collapse: collapse;
-            background: #1e1e1e;
-            color: white;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        table, th, td {
-            border: 1px solid #444;
-            padding: 15px;
-        }
-        footer {
-            background: linear-gradient(135deg, #2a5298, #1e3c72);
-            padding: 20px;
-            margin-top: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKET MASTERY OS™ — India's Most Advanced Trader Transformation Platform</title>
+<meta name="description" content="Not a stock market course. An immersive trading operating system. Live simulator, AI coach, pattern lab, certification — by Ajit Ovhal. Think like a professional trader.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:title" content="MARKET MASTERY OS™">
+<meta property="og:description" content="Enter the trading floor. Transform from 'I don't understand markets' to 'I think like a professional trader.'">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-    <header>
-        <h1>Master the Stock Market – Learn & Trade Like a Pro!</h1>
-        <p>Join our Advanced Share Market Course & Gain Financial Freedom</p>
-        <a href="#enroll" class="cta-button">Enroll Now – Limited Seats!</a>
-    </header>
 
-    <section id="why-choose-us">
-        <h2>Why Choose Us?</h2>
-        <div class="grid">
-            <div>🏆 15+ Years of Experience</div>
-            <div>📈 5000+ Profitable Traders Trained</div>
-            <div>💰 Live Market Training & Lifetime Mentorship</div>
-            <div>🎓 75% Accuracy with Backtested Strategies</div>
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">MARKET MASTERY <span class="grad">OS™</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-sub">BOOTING TRADING FLOOR…</div>
+  </div>
+</div>
+
+<div id="scrollbar"></div>
+<div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="brand" href="#hero">
+    <span class="logo">M</span>
+    <span>MARKET MASTERY<small>OPERATING SYSTEM</small></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#quiz">Personality</a>
+    <a href="#map">Learning Map</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#lab">Pattern Lab</a>
+    <a href="#twin">AI Coach</a>
+    <a href="#cert">Certification</a>
+    <a href="#enroll">Enroll</a>
+  </div>
+  <div class="nav-cta">
+    <button id="soundToggle" title="Toggle ambient sound" aria-label="Toggle ambient sound">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <a href="#enroll" class="btn btn-primary" data-cta>Enroll Now</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ HERO : TRADING FLOOR ============ -->
+<section id="hero">
+  <canvas id="floorCanvas"></canvas>
+  <div class="hero-grid">
+    <div class="reveal in">
+      <span class="hero-badge"><span class="dot"></span> LIVE TRADING FLOOR · EST. PUNE, INDIA</span>
+      <h1>Stop learning to trade.<br><span class="grad">Start thinking like a trader.</span></h1>
+      <p class="hero-lead">This isn’t a course website. It’s a professional trader’s operating system — a living ecosystem of live charts, an AI coach, a market simulator and a certification path engineered to rewire how you see the markets.</p>
+      <div class="hero-actions">
+        <a href="#quiz" class="btn btn-primary">⚡ Decode My Trader Personality</a>
+        <a href="#simulator" class="btn btn-ghost">▶ Try the Live Simulator</a>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>5,000+</b><span>Traders Transformed</span></div>
+        <div class="s"><b>15+ yrs</b><span>Market Experience</span></div>
+        <div class="s"><b>6 Zones</b><span>To Mastery</span></div>
+      </div>
+    </div>
+    <div class="reveal in d2">
+      <div class="led-wall" id="ledWall"></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>SCROLL TO ENTER</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>📈 <b>NIFTY</b> structure shift</span><span>🕯️ <b>Candlestick</b> psychology</span>
+    <span>🎯 <b>Risk</b> first, profit second</span><span>⚡ <b>BankNifty</b> intraday framework</span>
+    <span>🧠 <b>Trade</b> the plan, not the emotion</span><span>🔓 <b>Options</b> chain mastery</span>
+    <span>📊 <b>Price action</b> over indicators</span><span>🏆 <b>Certified</b> Market Master</span>
+    <span>📈 <b>NIFTY</b> structure shift</span><span>🕯️ <b>Candlestick</b> psychology</span>
+    <span>🎯 <b>Risk</b> first, profit second</span><span>⚡ <b>BankNifty</b> intraday framework</span>
+    <span>🧠 <b>Trade</b> the plan, not the emotion</span><span>🔓 <b>Options</b> chain mastery</span>
+    <span>📊 <b>Price action</b> over indicators</span><span>🏆 <b>Certified</b> Market Master</span>
+  </div>
+</div>
+
+<!-- ============ TRANSFORMATION ============ -->
+<section id="transform">
+  <div class="wrap center">
+    <span class="eyebrow reveal">THE BIG IDEA</span>
+    <h2 class="sec-title reveal d1">We don’t sell information.<br><span class="grad">We sell identity transformation.</span></h2>
+    <p class="sec-sub reveal d2">Most platforms hand you PDFs and hope. We re-engineer the way you think — so the market stops feeling like chaos and starts feeling like home.</p>
+    <div class="transform-grid">
+      <div class="t-card t-before reveal d1">
+        <div class="tag">⛔ BEFORE</div>
+        <div class="quote">“I don’t understand markets.”</div>
+        <ul>
+          <li>🌀 Charts look like random noise</li>
+          <li>😰 Every trade driven by fear &amp; FOMO</li>
+          <li>💸 No system, no edge, no discipline</li>
+          <li>📉 Buying tips, hoping for luck</li>
+        </ul>
+      </div>
+      <div class="t-arrow reveal d2">→</div>
+      <div class="t-card t-after reveal d3">
+        <div class="tag">✅ AFTER</div>
+        <div class="quote">“I think like a professional trader.”</div>
+        <ul>
+          <li>🎯 You read structure, levels &amp; intent</li>
+          <li>🧊 Cool under pressure — rules decide</li>
+          <li>📐 A repeatable, risk-first system</li>
+          <li>🏆 Certified, confident, in control</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI PERSONALITY QUIZ ============ -->
+<section id="quiz">
+  <div class="wrap center">
+    <span class="eyebrow reveal">STEP 01 · AI ASSESSMENT</span>
+    <h2 class="sec-title reveal d1">Discover your <span class="grad">Trading Personality</span></h2>
+    <p class="sec-sub reveal d2">Answer 6 quick questions. Our engine profiles your trader DNA and builds a personalised learning path in seconds.</p>
+  </div>
+  <div class="wrap">
+    <div class="glass panel-lg quiz-shell reveal d2">
+      <div class="quiz-progress"><i></i></div>
+
+      <div class="quiz-step active" data-key="" >
+        <div class="quiz-q">What is your age?</div>
+        <p class="quiz-hint">Helps us calibrate your risk profile and time horizon.</p>
+        <input class="quiz-input" type="number" name="age" placeholder="e.g. 28" min="14" max="90">
+        <div class="quiz-nav"><span></span><button class="btn btn-primary" data-next>Continue →</button></div>
+      </div>
+
+      <div class="quiz-step" data-key="">
+        <div class="quiz-q">What is your profession?</div>
+        <p class="quiz-hint">So we can schedule your learning around your life.</p>
+        <input class="quiz-input" type="text" name="profession" placeholder="e.g. Software Engineer, Business Owner, Student">
+        <div class="quiz-nav"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-primary" data-next>Continue →</button></div>
+      </div>
+
+      <div class="quiz-step" data-key="capital">
+        <div class="quiz-q">How much trading capital do you have?</div>
+        <p class="quiz-hint">No judgement — strategy scales to any size.</p>
+        <div class="opt-grid two">
+          <button class="opt" data-v="under50"><span class="ico">🌱</span> Under ₹50,000</button>
+          <button class="opt" data-v="50to2"><span class="ico">📈</span> ₹50,000 – ₹2,00,000</button>
+          <button class="opt" data-v="2to10"><span class="ico">💼</span> ₹2,00,000 – ₹10,00,000</button>
+          <button class="opt" data-v="over10"><span class="ico">🏦</span> ₹10,00,000+</button>
         </div>
-    </section>
+        <div class="quiz-nav"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>
+      </div>
 
-    <section id="course-content">
-        <h2>What You’ll Learn</h2>
-        <div class="grid">
-            <div>📊 Technical Analysis</div>
-            <div>📉 Futures & Options Trading</div>
-            <div>📈 Multibagger Stock Selection</div>
-            <div>📚 Candlestick Patterns & Strategies</div>
-            <div>🚀 Live Market Trading</div>
+      <div class="quiz-step" data-key="experience">
+        <div class="quiz-q">Have you traded before?</div>
+        <p class="quiz-hint">Your starting line, not your finish line.</p>
+        <div class="opt-grid two">
+          <button class="opt" data-v="never"><span class="ico">🆕</span> Never — total beginner</button>
+          <button class="opt" data-v="little"><span class="ico">👀</span> A little, mostly losses</button>
+          <button class="opt" data-v="some"><span class="ico">⚖️</span> Some, breaking even</button>
+          <button class="opt" data-v="active"><span class="ico">🔥</span> Active but inconsistent</button>
         </div>
-    </section>
+        <div class="quiz-nav"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>
+      </div>
 
-    <section id="testimonials">
-        <h2>Student Success Stories</h2>
-        <p>⭐ "I started with zero knowledge and now earn ₹5,000 daily trading Bank Nifty!" – Rajesh K.</p>
-    </section>
+      <div class="quiz-step" data-key="challenge">
+        <div class="quiz-q">Your biggest challenge right now?</div>
+        <p class="quiz-hint">This shapes your entire learning path.</p>
+        <div class="opt-grid two">
+          <button class="opt" data-v="fear"><span class="ico">😰</span> Fear of loss</button>
+          <button class="opt" data-v="strategy"><span class="ico">🧩</span> Lack of strategy</button>
+          <button class="opt" data-v="overtrade"><span class="ico">🌀</span> Overtrading</button>
+          <button class="opt" data-v="discipline"><span class="ico">⏳</span> No discipline</button>
+        </div>
+        <div class="quiz-nav"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>
+      </div>
 
-    <section id="pricing">
-        <h2>Pricing Plans</h2>
-        <table>
-            <tr>
-                <th>Plan</th><th>Features</th><th>Price</th>
-            </tr>
-            <tr>
-                <td>Basic</td><td>Core Modules, Theory Sessions</td><td>₹19,999</td>
-            </tr>
-            <tr>
-                <td>Premium</td><td>All Basic + Advanced Strategies</td><td>₹29,999</td>
-            </tr>
-            <tr>
-                <td>Elite</td><td>All Premium + Lifetime Mentorship</td><td>₹34,999</td>
-            </tr>
-        </table>
-        <p>🔥 Book Now for ₹500 Only!</p>
-    </section>
+      <div class="quiz-step" data-key="goal">
+        <div class="quiz-q">What’s your #1 goal?</div>
+        <p class="quiz-hint">Last one — then meet your trader self.</p>
+        <div class="opt-grid two">
+          <button class="opt" data-v="income"><span class="ico">💰</span> Consistent side income</button>
+          <button class="opt" data-v="fulltime"><span class="ico">🚀</span> Go full-time trading</button>
+          <button class="opt" data-v="grow"><span class="ico">🌳</span> Grow long-term wealth</button>
+          <button class="opt" data-v="skill"><span class="ico">🧠</span> Master the skill</button>
+        </div>
+        <div class="quiz-nav"><button class="btn btn-ghost" data-back>← Back</button><span></span></div>
+      </div>
 
-    <section id="contact">
-        <h2>Get Started Now!</h2>
-        <p>📞 Call/WhatsApp Now: <strong>8007280721</strong></p>
-        <p>📍 Location: Maharshi Nagar, Pune</p>
-    </section>
+      <!-- RESULT -->
+      <div class="quiz-result">
+        <div class="persona-badge">⚡</div>
+        <div class="quiz-hint" style="margin-bottom:6px">YOUR TRADING PERSONALITY</div>
+        <div class="persona-name">The Impulsive Trader</div>
+        <p class="persona-desc"></p>
+        <div class="quiz-hint">RECOMMENDED LEARNING PATH</div>
+        <div class="persona-path"></div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="#map" class="btn btn-primary">Explore My Path →</a>
+          <button class="btn btn-ghost quiz-restart">↻ Retake</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <p>&copy; 2025 Financial Freedom Institute. All Rights Reserved.</p>
-    </footer>
+<!-- ============ LEARNING MAP ============ -->
+<section id="map">
+  <div class="wrap center">
+    <span class="eyebrow reveal">STEP 02 · THE WORLD MAP</span>
+    <h2 class="sec-title reveal d1">Your journey through <span class="grad">6 Mastery Zones</span></h2>
+    <p class="sec-sub reveal d2">No boring syllabus. An explorable world — each zone unlocks the next as you level up.</p>
+  </div>
+  <div class="wrap map-wrap">
+    <div class="map-grid">
+      <div class="zone reveal d1" data-prog="100">
+        <div class="zstate">UNLOCKED</div>
+        <div class="znum">ZONE 01</div><div class="zicon">🏛️</div>
+        <h3>Market Foundations</h3>
+        <p>How markets really work — players, orders, liquidity & the language of price.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+      <div class="zone reveal d2" data-prog="72">
+        <div class="zstate">IN PROGRESS</div>
+        <div class="znum">ZONE 02</div><div class="zicon">🕯️</div>
+        <h3>Chart Reading</h3>
+        <p>Candlesticks, timeframes & the visual grammar of every chart you’ll ever see.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+      <div class="zone reveal d3" data-prog="40">
+        <div class="zstate">IN PROGRESS</div>
+        <div class="znum">ZONE 03</div><div class="zicon">📈</div>
+        <h3>Trend Analysis</h3>
+        <p>Read momentum, structure & the trend — and learn to trade with the current.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+      <div class="zone locked reveal d1" data-prog="0">
+        <div class="zstate">🔒 LOCKED</div>
+        <div class="znum">ZONE 04</div><div class="zicon">🎯</div>
+        <h3>Price Action</h3>
+        <p>Naked-chart mastery — support/resistance, breakouts & institutional footprints.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+      <div class="zone locked reveal d2" data-prog="0">
+        <div class="zstate">🔒 LOCKED</div>
+        <div class="znum">ZONE 05</div><div class="zicon">💼</div>
+        <h3>Professional Trading</h3>
+        <p>Systems, journaling, position sizing & the psychology of consistent execution.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+      <div class="zone locked reveal d3" data-prog="0">
+        <div class="zstate">🔒 LOCKED</div>
+        <div class="znum">ZONE 06</div><div class="zicon">⚙️</div>
+        <h3>Options Mastery</h3>
+        <p>Option chain, Greeks & advanced strategies for asymmetric, defined-risk returns.</p>
+        <div class="zbar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARKET SIMULATOR ============ -->
+<section id="simulator">
+  <div class="wrap center">
+    <span class="eyebrow reveal">STEP 03 · THE LEAD MAGNET</span>
+    <h2 class="sec-title reveal d1">Live <span class="grad">Market Simulator</span></h2>
+    <p class="sec-sub reveal d2">Draw support, resistance & trendlines directly on a real candlestick chart. Our AI grades your read — instantly.</p>
+  </div>
+  <div class="wrap">
+    <div class="lab-grid">
+      <div class="glass chart-card reveal d1">
+        <div class="chart-head">
+          <span>📊 SIM · NIFTY FUTURES · 15m</span>
+          <span class="live"><span class="dot"></span>SANDBOX</span>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="simChart" class="chart"></canvas></div>
+        <div class="tool-row" id="simTools">
+          <button class="tool active" data-mode="support">🟢 Support</button>
+          <button class="tool" data-mode="resistance">🔴 Resistance</button>
+          <button class="tool" data-mode="trend">📐 Trendline</button>
+          <button class="tool" data-act="clear">🧹 Clear</button>
+          <button class="tool" data-act="new">🔄 New Chart</button>
+        </div>
+      </div>
+      <div class="glass side-card reveal d2">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:1.15rem">AI Feedback</h3>
+          <span class="score-pill">🤖 Ajit AI</span>
+        </div>
+        <div class="ai-feedback" id="simFeedback"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHART PATTERN LAB ============ -->
+<section id="lab">
+  <div class="wrap center">
+    <span class="eyebrow reveal">STEP 04 · GAMIFIED DRILL</span>
+    <h2 class="sec-title reveal d1">Chart Pattern <span class="grad">Lab</span></h2>
+    <p class="sec-sub reveal d2">Real chart shapes flash on screen. Name the pattern. Build your recognition score & skill rating.</p>
+  </div>
+  <div class="wrap">
+    <div class="glass panel-lg pattern-stage reveal d1">
+      <div class="chart-canvas-wrap"><canvas id="patChart" class="chart" style="height:300px"></canvas></div>
+      <p class="quiz-hint" style="margin-top:14px">Which pattern is forming?</p>
+      <div class="pattern-opts" id="patOpts"></div>
+      <div class="lab-meta">
+        <div>Score: <b id="patScore">0</b></div>
+        <div>Streak: <b id="patStreak">0</b></div>
+        <div>Accuracy: <b id="patRate">0%</b></div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="quiz-hint" style="margin-bottom:4px">SKILL RATING</div>
+        <div class="skill-rating" id="patSkill"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn btn-ghost" id="patNext">Skip / Next →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADER IQ TEST ============ -->
+<section id="iqtest">
+  <div class="wrap center">
+    <span class="eyebrow reveal">STEP 05 · ASSESSMENT</span>
+    <h2 class="sec-title reveal d1">Trader <span class="grad">IQ Test</span></h2>
+    <p class="sec-sub reveal d2">A 10-question, 10-minute assessment. Get your level, a category breakdown & a custom report.</p>
+  </div>
+  <div class="wrap">
+    <div class="glass panel-lg iq-shell reveal d1">
+      <div class="quiz-progress"><i></i></div>
+
+      <div class="iq-intro center">
+        <div style="font-size:3rem;margin-bottom:10px">🧠</div>
+        <h3 style="font-size:1.5rem;margin-bottom:8px">Are you a Beginner, Intermediate or Advanced trader?</h3>
+        <p class="quiz-hint" style="max-width:46ch;margin:0 auto 22px">10 questions across Price Action, Risk, Candlesticks, F&amp;O, Psychology & Trend. The clock starts when you’re ready.</p>
+        <button class="btn btn-primary" id="iqStart">Start the 10-min Test →</button>
+      </div>
+
+      <div class="iq-quiz" style="display:none">
+        <div class="iq-meta">
+          <span id="iqNum">Q1 / 10</span>
+          <span class="iq-timer">⏱ <span id="iqTimer">10:00</span></span>
+        </div>
+        <div class="quiz-q" id="iqQ"></div>
+        <div class="opt-grid" id="iqOpts" style="margin-top:18px"></div>
+      </div>
+
+      <div class="iq-result">
+        <div style="font-size:3rem;margin-bottom:6px">🎯</div>
+        <div class="quiz-hint">YOUR TRADER LEVEL</div>
+        <div class="iq-level" id="iqLevel">Intermediate</div>
+        <p class="quiz-hint" id="iqScoreLine" style="margin-top:8px"></p>
+        <div class="iq-bars" id="iqBars"></div>
+        <p class="quiz-hint" style="max-width:42ch;margin:0 auto">📩 Get your full report + a personalised study plan:</p>
+        <div class="email-cap">
+          <input type="email" id="iqEmail" placeholder="you@email.com">
+          <button class="btn btn-gold" id="iqEmailBtn">Send My Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIGITAL TWIN ============ -->
+<section id="twin">
+  <div class="wrap center">
+    <span class="eyebrow reveal">24×7 · AI MENTOR</span>
+    <h2 class="sec-title reveal d1">Ajit Ovhal <span class="grad">Digital Twin</span></h2>
+    <p class="sec-sub reveal d2">An AI avatar trained on 15+ years of market experience. Ask anything, anytime — instant answers.</p>
+  </div>
+  <div class="wrap">
+    <div class="twin-grid">
+      <div class="glass twin-card reveal d1">
+        <div class="twin-avatar"><span class="ring"></span>🧑‍💼</div>
+        <h3>Ajit Ovhal</h3>
+        <div class="role">FOUNDER · HEAD MENTOR · AI TWIN</div>
+        <p class="quiz-hint" style="max-width:34ch">“I’ve compressed 15 years on the trading floor into an AI that answers like I would — patiently, and risk-first.”</p>
+      </div>
+      <div class="glass chat-card reveal d2">
+        <div class="chat-head">
+          <div class="av">🤖</div>
+          <div><div style="font-weight:600">Ajit AI</div><div class="st">● Online · replies instantly</div></div>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chat-suggest">
+          <button>How does support resistance work?</button>
+          <button>Explain option chain</button>
+          <button>Which module should I start with?</button>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Ask Ajit AI anything about trading…">
+          <button id="chatSend" aria-label="Send">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUCCESS ENGINE ============ -->
+<section id="success">
+  <div class="wrap center">
+    <span class="eyebrow reveal">THE SUCCESS ENGINE</span>
+    <h2 class="sec-title reveal d1">Not testimonials. <span class="grad">Transformation journeys.</span></h2>
+    <p class="sec-sub reveal d2">Follow a real student from Day 1 confusion to Day 90 confidence.</p>
+  </div>
+  <div class="wrap">
+    <div class="tl-track">
+      <div class="glass tl-node reveal d1">
+        <div class="day">DAY 01</div>
+        <div class="stat">Square one</div>
+        <p>“Charts looked like static. I’d panic-sell every red candle and chase every green one.”</p>
+        <div class="av"><div class="pic">RK</div><div><div>Rajesh K.</div><small>IT Professional, Pune</small></div></div>
+      </div>
+      <div class="glass tl-node reveal d2">
+        <div class="day">DAY 30</div>
+        <div class="stat">First system</div>
+        <p>“Finished Foundations + Chart Reading. For the first time I had rules — and stuck to them.”</p>
+        <div class="av"><div class="pic">RK</div><div><div>Rajesh K.</div><small>Zone 1–2 complete</small></div></div>
+      </div>
+      <div class="glass tl-node reveal d3">
+        <div class="day">DAY 60</div>
+        <div class="stat">Consistency</div>
+        <p>“Price action clicked. My win-rate stabilised and the revenge-trading stopped completely.”</p>
+        <div class="av"><div class="pic">RK</div><div><div>Rajesh K.</div><small>Chart Analyst certified</small></div></div>
+      </div>
+      <div class="glass tl-node reveal d4">
+        <div class="day">DAY 90</div>
+        <div class="stat">Pro mindset</div>
+        <p>“I now trade BankNifty options with a defined plan. I think in probabilities, not hope.”</p>
+        <div class="av"><div class="pic">RK</div><div><div>Rajesh K.</div><small>Strategy Builder · Lvl 3</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMAND CENTER ============ -->
+<section id="command">
+  <div class="wrap center">
+    <span class="eyebrow reveal">YOUR DASHBOARD</span>
+    <h2 class="sec-title reveal d1">The Trading <span class="grad">Command Center</span></h2>
+    <p class="sec-sub reveal d2">Every learner gets a futuristic cockpit that tracks mastery in real time. Here’s a preview.</p>
+  </div>
+  <div class="wrap">
+    <div class="dash">
+      <div class="glass widget reveal d1">
+        <div class="wtitle">Learning Progress</div>
+        <div class="ring-wrap"><canvas class="ring" data-val="68" data-col="#00e6a8,#34d3ff"></canvas>
+          <div><div class="ring-num">0%</div><div class="ring-sub">3 of 6 zones active</div></div></div>
+      </div>
+      <div class="glass widget reveal d2">
+        <div class="wtitle">Certification Progress</div>
+        <div class="ring-wrap"><canvas class="ring" data-val="55" data-col="#ffc13b,#ff9d3b"></canvas>
+          <div><div class="ring-num">0%</div><div class="ring-sub">Level 3 · Strategy Builder</div></div></div>
+      </div>
+      <div class="glass widget reveal d3">
+        <div class="wtitle">Overall Trader Score</div>
+        <div class="ring-wrap"><canvas class="ring" data-val="74" data-col="#8b5cf6,#34d3ff"></canvas>
+          <div><div class="ring-num">0%</div><div class="ring-sub">Top 18% of cohort</div></div></div>
+      </div>
+      <div class="glass widget wide reveal d2">
+        <div class="wtitle">Skill Breakdown</div>
+        <div class="bars-mini">
+          <div class="row"><span class="nm">Market Knowledge</span><span class="tr"><i data-w="82"></i></span><span class="vl"></span></div>
+          <div class="row"><span class="nm">Pattern Recognition</span><span class="tr"><i data-w="76" data-col="linear-gradient(90deg,#34d3ff,#8b5cf6)"></i></span><span class="vl"></span></div>
+          <div class="row"><span class="nm">Risk Management</span><span class="tr"><i data-w="64" data-col="linear-gradient(90deg,#ffc13b,#ff9d3b)"></i></span><span class="vl"></span></div>
+          <div class="row"><span class="nm">F&amp;O / Options</span><span class="tr"><i data-w="48" data-col="linear-gradient(90deg,#fb7185,#e11d48)"></i></span><span class="vl"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATION ============ -->
+<section id="cert">
+  <div class="wrap center">
+    <span class="eyebrow reveal">EARN YOUR RANK</span>
+    <h2 class="sec-title reveal d1">A 5-Level <span class="grad">Certification System</span></h2>
+    <p class="sec-sub reveal d2">Not a flimsy certificate. A progression of ranks & badges that prove you can actually trade.</p>
+  </div>
+  <div class="wrap">
+    <div class="cert-track">
+      <div class="glass cert c1 reveal d1"><div class="badge">🧭</div><div class="lvl">LEVEL 1</div><h4>Market Explorer</h4><p>Foundations mastered</p></div>
+      <div class="glass cert c2 reveal d1"><div class="badge">📊</div><div class="lvl">LEVEL 2</div><h4>Chart Analyst</h4><p>Reads any chart</p></div>
+      <div class="glass cert c3 reveal d2"><div class="badge">🛠️</div><div class="lvl">LEVEL 3</div><h4>Strategy Builder</h4><p>Owns a system</p></div>
+      <div class="glass cert c4 reveal d3"><div class="badge">⚙️</div><div class="lvl">LEVEL 4</div><h4>Options Specialist</h4><p>F&amp;O fluent</p></div>
+      <div class="glass cert c5 reveal d4"><div class="badge">👑</div><div class="lvl">LEVEL 5</div><h4>Market Master</h4><p>Trades like a pro</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENROLLMENT / INVESTMENT DASHBOARD ============ -->
+<section id="enroll">
+  <div class="wrap center">
+    <span class="eyebrow reveal">THE INVESTMENT DASHBOARD</span>
+    <h2 class="sec-title reveal d1">This isn’t a price. <span class="grad">It’s an asset allocation.</span></h2>
+    <p class="sec-sub reveal d2">Here’s everything inside Market Mastery OS — and what it would cost anywhere else.</p>
+  </div>
+  <div class="wrap">
+    <div class="invest-grid">
+      <div class="glass invest-list reveal d1">
+        <div class="invest-row"><div class="nm"><span class="ic">🎓</span><div>Core Course (6 Zones)<small>Lifetime access + updates</small></div></div><div class="val" data-count="125000">₹0</div></div>
+        <div class="invest-row"><div class="nm"><span class="ic">📊</span><div>Market Simulator<small>Unlimited practice sandbox</small></div></div><div class="val" data-count="25000">₹0</div></div>
+        <div class="invest-row"><div class="nm"><span class="ic">🤖</span><div>AI Trading Coach<small>24×7 Ajit digital twin</small></div></div><div class="val" data-count="35000">₹0</div></div>
+        <div class="invest-row"><div class="nm"><span class="ic">🔬</span><div>Pattern Recognition Lab<small>Gamified mastery drills</small></div></div><div class="val" data-count="15000">₹0</div></div>
+        <div class="invest-row"><div class="nm"><span class="ic">🏆</span><div>5-Level Certification<small>Verifiable rank & badges</small></div></div><div class="val" data-count="10000">₹0</div></div>
+        <div class="invest-row"><div class="nm"><span class="ic">🎁</span><div>Bonus Vault<small>Templates, journal, community</small></div></div><div class="val" data-count="40000">₹0</div></div>
+        <div class="invest-total"><div style="font-family:var(--font-head);font-weight:700;font-size:1.1rem">Total Value</div><div class="val" data-count="250000">₹0</div></div>
+      </div>
+      <div class="glass price-card reveal d2">
+        <span class="save">🔥 SAVE OVER 96% TODAY</span>
+        <div class="today">TODAY’S INVESTMENT</div>
+        <div class="big">₹9,999</div>
+        <div class="vs">vs <s>₹2,50,000+</s> total value</div>
+        <div class="countdown">
+          <div class="cd-box"><b id="cdH">23</b><span>HRS</span></div>
+          <div class="cd-box"><b id="cdM">45</b><span>MIN</span></div>
+          <div class="cd-box"><b id="cdS">00</b><span>SEC</span></div>
+        </div>
+        <div class="price-feats">
+          <div><b>✓</b> Lifetime access &amp; all future updates</div>
+          <div><b>✓</b> Live simulator + AI coach included</div>
+          <div><b>✓</b> Certification &amp; community access</div>
+          <div><b>✓</b> 7-day satisfaction guarantee</div>
+        </div>
+        <a href="#" class="btn btn-primary" data-cta style="width:100%;font-size:1.05rem;padding:16px">🚀 Claim My Seat — ₹9,999</a>
+        <p class="quiz-hint" style="margin-top:12px">📞 Talk to us: <b>8007280721</b> · Pune</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section id="community">
+  <div class="wrap center">
+    <span class="eyebrow reveal">THE INNER CIRCLE</span>
+    <h2 class="sec-title reveal d1">Join a <span class="grad">live community</span> of climbers</h2>
+    <p class="sec-sub reveal d2">Leaderboards, challenges & rankings turn learning into a sport you’ll actually finish.</p>
+  </div>
+  <div class="wrap">
+    <div class="comm-grid">
+      <div class="glass board reveal d1">
+        <h3>🏆 Live Leaderboard <span class="quiz-hint" style="font-size:.72rem">· updating in real time</span></h3>
+        <div id="leaderboard"></div>
+      </div>
+      <div class="glass feed reveal d2">
+        <h3>📡 Recent Activity</h3>
+        <div class="feed-item"><div class="fic">🏅</div><div><b>Priya M.</b> earned <b>Options Specialist</b><small>2 minutes ago</small></div></div>
+        <div class="feed-item"><div class="fic">🎯</div><div><b>Arjun S.</b> won the Weekly Pattern Challenge<small>18 minutes ago</small></div></div>
+        <div class="feed-item"><div class="fic">⬆️</div><div><b>Sneha R.</b> reached <b>Level 3</b><small>41 minutes ago</small></div></div>
+        <div class="feed-item"><div class="fic">🔥</div><div><b>Vikram P.</b> hit a 30-day learning streak<small>1 hour ago</small></div></div>
+        <div class="feed-item"><div class="fic">🏆</div><div><b>Aditya N.</b> certified as <b>Market Master</b><small>2 hours ago</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="final">
+  <div class="wrap">
+    <div class="final-cta reveal">
+      <h2>You’re not buying a course.<br><span class="grad">You’re joining the OS.</span></h2>
+      <p>India’s most advanced trader-transformation platform is one click away. Enter the floor, decode your edge, and start thinking like a professional trader — today.</p>
+      <div class="final-actions">
+        <a href="#enroll" class="btn btn-primary" style="font-size:1.05rem;padding:16px 32px" data-cta>🚀 Enroll in Market Mastery OS</a>
+        <a href="#quiz" class="btn btn-ghost">Take the free assessment first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#hero"><span class="logo">M</span><span>MARKET MASTERY<small>OPERATING SYSTEM</small></span></a>
+        <p>An immersive trader-transformation platform by Ajit Ovhal. Built for the next generation of disciplined, professional Indian traders.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#quiz">Personality Quiz</a>
+        <a href="#map">Learning Map</a>
+        <a href="#simulator">Market Simulator</a>
+        <a href="#lab">Pattern Lab</a>
+        <a href="#twin">AI Coach</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:8007280721">📞 8007280721</a>
+        <a href="#">💬 WhatsApp</a>
+        <a href="#">📍 Maharshi Nagar, Pune</a>
+        <a href="#enroll">🚀 Enroll Now</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Market Mastery OS™ · Ajit Ovhal. All rights reserved.</span>
+      <span>Made for traders who refuse to stay average.</span>
+    </div>
+    <p class="disclaimer">⚠️ Risk Disclaimer: Trading and investing in financial markets involve substantial risk of loss and are not suitable for every investor. This platform is for educational purposes only and does not constitute investment advice or a guarantee of profit. Past performance and student results are not indicative of future returns. Please trade responsibly and consult a SEBI-registered advisor before making financial decisions.</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
